@@ -28,7 +28,7 @@ set -euo pipefail
 # Docs: https://github.com/BenSagir/gh-dashboard
 # ============================================================
 
-VERSION="1.4.2"
+VERSION="1.5.0"
 
 
 # ------------------------------------------------------------
@@ -470,7 +470,6 @@ query($q: String!, $first: Int!, $after: String) {
           nodes {
             requestedReviewer {
               ... on User { login }
-              ... on Team { name }
               ... on Bot { login }
               ... on Mannequin { login }
             }
@@ -484,7 +483,9 @@ query($q: String!, $first: Int!, $after: String) {
 }'
 
 # Reshape a search page into the same JSON shape `gh pr list`
-# produced, so the rendering code below is unchanged.
+# produced, so the rendering code below is unchanged. Only people
+# (and bots) have a login: requested teams are left out, because
+# REVIEWERS and APPROVALS are about individual reviewers.
 PAGE_TO_PRS='
 [
     .data.search.nodes[]
@@ -494,8 +495,8 @@ PAGE_TO_PRS='
         mergeable, mergeStateStatus, author,
         reviewRequests: [
             .reviewRequests.nodes[].requestedReviewer
-            | select(. != null)
-            | {login: (.login // .name)}
+            | select(.login)
+            | {login}
         ],
         latestReviews: .latestReviews.nodes,
         statusCheckRollup: [

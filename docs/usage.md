@@ -166,7 +166,9 @@ with their latest state:
 | `◷ name` | yellow | Review requested and not submitted yet, or their review was dismissed (it no longer counts, so it's needed again) |
 | `—` | dim | No reviewers |
 
-Team review requests show the team name, for example `◷ frontend-team`.
+Only individual reviewers are listed. A review requested from a team isn't
+shown and doesn't count in `APPROVALS`; a team member appears once they
+review or are asked personally. A PR that only has team requests shows `—`.
 
 ### CI
 

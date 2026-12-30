@@ -56,7 +56,7 @@ gh extension upgrade dashboard
 ## Features
 
 - **Per-reviewer status**: who approved, who requested changes, who only
-  commented and who hasn't reviewed yet, including teams.
+  commented and who hasn't reviewed yet. People only, not teams.
 - **One merge verdict per PR**: draft, conflict, failing CI, changes
   requested, waiting for review, CI running, blocked or ready.
 - **Filters**: all open PRs, only yours, the ones you're reviewing, or a

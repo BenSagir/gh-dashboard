@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-30
+
+### Changed
+
+- `REVIEWERS` and `APPROVALS` cover individual reviewers only. Teams whose
+  review is requested are no longer listed or counted; a team member appears
+  once they review or are asked personally.
+
 ## [1.4.2] - 2026-10-29
 
 ### Fixed
@@ -104,7 +112,8 @@ First public release.
   output is piped.
 - Offline test suite and CI on Linux, macOS (bash 3.2) and Windows.
 
-[Unreleased]: https://github.com/BenSagir/gh-dashboard/compare/v1.4.2...HEAD
+[Unreleased]: https://github.com/BenSagir/gh-dashboard/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/BenSagir/gh-dashboard/compare/v1.4.2...v1.5.0
 [1.4.2]: https://github.com/BenSagir/gh-dashboard/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/BenSagir/gh-dashboard/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/BenSagir/gh-dashboard/compare/v1.3.0...v1.4.0

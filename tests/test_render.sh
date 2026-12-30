@@ -64,9 +64,21 @@ test_dismissed_review_shows_as_pending() {
     assert_row 101 "◷ erin" "0/1"
 }
 
-test_team_review_request_shows_team_name() {
+test_team_review_request_is_not_a_reviewer() {
     dashboard
-    assert_row 109 "◷ frontend-team" "0/1"
+    assert_row 109 "—" "0/0"
+    assert_not_contains "frontend-team"
+}
+
+test_people_are_shown_without_the_teams_requested_with_them() {
+    jq '(.[] | select(.number == 109) | .reviewRequests.nodes) += [{"requestedReviewer": {"login": "carol"}}]
+        | (.[] | select(.number == 109) | .latestReviews.nodes) = [{"author": {"login": "erin"}, "state": "APPROVED"}]' \
+        "$FIXTURES/states.json" | tr -d '\r' > "$TEST_TMP/team-and-people.json"
+    export FAKE_PRS="$TEST_TMP/team-and-people.json"
+    dashboard
+    assert_status 0
+    assert_row 109 "◷ carol ✓ erin" "1/2"
+    assert_not_contains "frontend-team"
 }
 
 test_long_values_are_truncated_with_ellipsis() {
